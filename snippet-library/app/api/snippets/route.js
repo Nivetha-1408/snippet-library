@@ -14,7 +14,8 @@ export async function GET(req) {
   try {
     return NextResponse.json({ snippets: await (await db()).list({ language, q }) });
   } catch (e) {
-return NextResponse.json({ error: "Could not load snippets.", detail: String(e.message) }, { status: 500 });  }
+    return NextResponse.json({ error: "Could not load snippets.", detail: String(e.message) }, { status: 500 });
+  }
 }
 
 // POST /api/snippets  (server-side validation)
@@ -26,5 +27,6 @@ export async function POST(req) {
   try {
     return NextResponse.json({ snippet: await (await db()).create(value) }, { status: 201 });
   } catch (e) {
-return NextResponse.json({ error: "Could not save the snippet.", detail: String(e.message) }, { status: 500 });  }
+    return NextResponse.json({ error: "Could not save the snippet.", detail: String(e.message) }, { status: 500 });
+  }
 }
